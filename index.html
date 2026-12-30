@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff9ef">
+    <meta name="description" content="A playful bingo card for little goals, big dreams, and everything in between.">
+    <title>Bingoals — your goals, your game</title>
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body data-theme="primary">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Bingoals home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>bingoals</span>
+      </a>
+      <div class="header-tools">
+        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true" aria-label="Turn sound effects off">
+          <span class="sound-icon" aria-hidden="true">♪</span><span id="sound-label">Sound on</span>
+        </button>
+        <div class="theme-picker" role="group" aria-label="Choose a color theme">
+          <button class="theme-swatch is-selected" type="button" data-theme="primary" aria-label="Primary colors theme" aria-pressed="true"><span></span></button>
+          <button class="theme-swatch" type="button" data-theme="berry" aria-label="Berry theme" aria-pressed="false"><span></span></button>
+          <button class="theme-swatch" type="button" data-theme="garden" aria-label="Garden theme" aria-pressed="false"><span></span></button>
+        </div>
+        <details class="rewards-menu">
+          <summary><span class="star-burst" aria-hidden="true">★</span><span id="star-count">0</span><span class="summary-label">stars</span><span class="summary-caret" aria-hidden="true">⌄</span></summary>
+          <div class="rewards-popover">
+            <p class="eyebrow">YOUR LITTLE REWARD FUND</p>
+            <p class="next-reward" id="next-reward-label">A little something, just for you.</p>
+            <div class="reward-progress-track" role="progressbar" aria-label="Progress to your next reward" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="reward-progress-bar"><span id="reward-progress-fill"></span></div>
+            <p class="reward-progress-caption" id="reward-progress-caption"></p>
+            <div class="reward-grid" id="reward-grid"></div>
+            <p class="redemption-note" id="redemption-note" aria-live="polite"></p>
+          </div>
+        </details>
+      </div>
+    </header>
+
+    <main>
+      <section class="dashboard" id="card" aria-labelledby="page-title">
+        <div class="dashboard-heading">
+          <div>
+            <p class="eyebrow"><span class="heading-spark" aria-hidden="true">✳</span> YOUR LITTLE PLAN</p>
+            <h1 id="page-title">Goals, meet <em>bingo.</em></h1>
+          </div>
+          <button class="button button-add" id="add-goal-top" type="button"><span aria-hidden="true">+</span> Add a goal</button>
+        </div>
+
+        <section class="board-panel" id="board-panel" aria-label="Your bingo card">
+          <div class="card-toolbar">
+            <div class="timeframe-tabs" role="tablist" aria-label="Choose a time frame">
+              <button class="timeframe-tab is-selected" id="tab-week" type="button" role="tab" aria-selected="true" aria-controls="board-panel" data-period="week">Week</button>
+              <button class="timeframe-tab" id="tab-month" type="button" role="tab" aria-selected="false" aria-controls="board-panel" data-period="month" tabindex="-1">Month</button>
+              <button class="timeframe-tab" id="tab-year" type="button" role="tab" aria-selected="false" aria-controls="board-panel" data-period="year" tabindex="-1">Year</button>
+            </div>
+            <div class="date-controls">
+              <button class="icon-button" id="previous-period" type="button" aria-label="Previous week">←</button>
+              <span class="period-label" id="period-label">This week</span>
+              <button class="icon-button" id="next-period" type="button" aria-label="Next week">→</button>
+              <button class="today-button" id="today-button" type="button" hidden>Today</button>
+            </div>
+          </div>
+
+          <div class="progress-row">
+            <p id="progress-label">0 of 0 goals checked off</p>
+            <p class="line-count" id="line-label"><span aria-hidden="true">✳</span> No lines yet</p>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Card progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar"><span id="progress-fill"></span></div>
+          <div class="bingo-board" id="bingo-board" role="group" aria-label="Your goals bingo card"></div>
+          <p class="board-hint"><span aria-hidden="true">☝</span> Tap to check it off. Every little win counts.</p>
+        </section>
+      </section>
+
+      <section class="bucket-section" aria-labelledby="bucket-heading">
+        <div class="bucket-heading">
+          <div>
+            <p class="eyebrow">NEED A LITTLE INSPIRATION?</p>
+            <h2 id="bucket-heading">The bucket <em>list.</em></h2>
+          </div>
+          <p>Find a fun thing. Make it yours.</p>
+        </div>
+        <div class="bucket-filters" aria-label="Filter bucket list ideas">
+          <label>Age
+            <select id="filter-age" aria-label="Filter by age suitability">
+              <option value="all">Any age</option>
+              <option value="family">All ages</option>
+              <option value="teen">13+</option>
+              <option value="adult">18+</option>
+            </select>
+          </label>
+          <label>Risk
+            <select id="filter-risk" aria-label="Filter by risk level">
+              <option value="all">Any level</option>
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+          <label>Cost
+            <select id="filter-cost" aria-label="Filter by cost">
+              <option value="all">Any budget</option>
+              <option value="free">Free</option>
+              <option value="low">Low cost</option>
+              <option value="medium">Some cost</option>
+              <option value="high">Splurge</option>
+            </select>
+          </label>
+          <button class="clear-filters" id="clear-filters" type="button">Clear filters</button>
+        </div>
+        <p class="bucket-count" id="bucket-count" aria-live="polite"></p>
+        <div class="bucket-list" id="bucket-list"></div>
+      </section>
+    </main>
+
+    <footer class="footer"><span class="footer-spark" aria-hidden="true">✳</span> Little by little. Your way.</footer>
+
+    <dialog class="goal-dialog" id="goal-dialog" aria-labelledby="dialog-title">
+      <form id="goal-form" class="goal-form">
+        <button class="dialog-close" id="dialog-close" type="button" aria-label="Close">×</button>
+        <p class="eyebrow">MAKE THIS SQUARE YOURS</p>
+        <h2 id="dialog-title">One thing you<br><em>want to do.</em></h2>
+        <label for="goal-title">Your goal</label>
+        <input id="goal-title" name="title" maxlength="48" placeholder="e.g. Take a proper lunch break" required>
+        <label for="goal-category">A little category</label>
+        <select id="goal-category" name="category">
+          <option value="care">Self care</option>
+          <option value="body">Move your body</option>
+          <option value="people">People</option>
+          <option value="home">Home & life</option>
+          <option value="growth">Learning & growth</option>
+          <option value="joy">Just for fun</option>
+        </select>
+        <p class="dialog-hint">Keep it small enough to feel doable. You can always add another later.</p>
+        <button class="button button-add dialog-submit" type="submit">Add to my card <span aria-hidden="true">↗</span></button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="celebration" id="celebration" aria-hidden="true"></div>
+  </body>
+</html>
